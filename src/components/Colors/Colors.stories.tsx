@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { colors } from "../../styles/colors";
 
 const meta: Meta = {
-  title: "Colors",
+  title: "Design System/Colors",
   parameters: {
     layout: "padded",
   },
@@ -53,6 +53,26 @@ const ColorScale = ({
   </div>
 );
 
+// Border Color Swatch Component (for outline colors)
+const BorderColorSwatch = ({
+  name,
+  color,
+}: {
+  name: string;
+  color: string;
+}) => (
+  <div className="flex flex-col items-center space-y-2 p-4 border rounded-lg shadow-sm">
+    <div
+      className="w-16 h-16 rounded-lg bg-white"
+      style={{ border: `3px solid ${color}` }}
+    />
+    <div className="text-center">
+      <div className="text-sm font-medium">{name}</div>
+      <div className="text-xs text-gray-500 font-mono">{color}</div>
+    </div>
+  </div>
+);
+
 // Semantic Colors Component
 const SemanticColors = ({
   name,
@@ -66,6 +86,16 @@ const SemanticColors = ({
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
       {Object.entries(colorObj).map(([key, value]) => {
         if (typeof value === "string") {
+          // Use BorderColorSwatch for outline colors
+          if (name.toLowerCase() === "outline") {
+            return (
+              <BorderColorSwatch
+                key={`${name}-${key}`}
+                name={key}
+                color={value}
+              />
+            );
+          }
           return (
             <ColorSwatch key={`${name}-${key}`} name={key} color={value} />
           );
@@ -111,10 +141,8 @@ export const AllColors: Story = {
         </h2>
 
         <ColorScale name="Primary" colorObj={colors.primary} />
-        <ColorScale name="Accent" colorObj={colors.accent} />
         <ColorScale name="Secondary" colorObj={colors.secondary} />
         <ColorScale name="Neutral" colorObj={colors.neutral} />
-        <ColorScale name="Primary Scale" colorObj={colors.primaryScale} />
         <ColorScale name="Orange" colorObj={colors.orange} />
         <ColorScale name="Red" colorObj={colors.red} />
         <ColorScale name="Green" colorObj={colors.green} />
