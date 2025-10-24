@@ -40,11 +40,11 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-gradient-to-b from-primary to-accent rounded-full border-2 border-base-100;
+    @apply bg-gradient-to-b from-primary to-primary-600 rounded-full border-2 border-base-100;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply from-primary/80 to-accent/80;
+    @apply from-primary/80 to-primary-600/80;
   }
 }
 
@@ -156,7 +156,7 @@
 
   .card::after {
     content: "";
-    @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-accent to-secondary opacity-0 transition-opacity duration-300;
+    @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary opacity-0 transition-opacity duration-300;
   }
 
   .card:hover::after {
@@ -216,7 +216,7 @@
   }
 
   .tab[aria-selected="true"] {
-    @apply border-primary bg-gradient-to-r from-primary/10 to-accent/10;
+    @apply border-primary bg-gradient-to-r from-primary/10 to-primary/5;
   }
 
   /* Custom modal styling */
@@ -226,7 +226,7 @@
 
   .modal-box::before {
     content: "";
-    @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-accent to-secondary;
+    @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary;
   }
 }
 
@@ -239,21 +239,17 @@
     box-shadow: 0 0 20px #872ae0;
   }
 
-  .glow-accent {
-    box-shadow: 0 0 20px #fe6511;
-  }
-
   .glow-secondary {
     box-shadow: 0 0 20px #8a8a8a;
   }
 
   /* Custom gradients */
   .gradient-text {
-    @apply bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
   }
 
   .gradient-border {
-    @apply border-2 border-transparent bg-gradient-to-r from-primary via-accent to-secondary bg-clip-border;
+    @apply border-2 border-transparent bg-gradient-to-r from-primary to-secondary bg-clip-border;
   }
 
   /* Custom animations */
@@ -286,6 +282,6 @@
 
   .ri-brand::before {
     content: "RI";
-    @apply absolute -top-2 -right-2 text-xs font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent opacity-50;
+    @apply absolute -top-2 -right-2 text-xs font-bold bg-gradient-to-r from-primary to-primary-600 bg-clip-text text-transparent opacity-50;
   }
 }

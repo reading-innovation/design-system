@@ -2,6 +2,14 @@ import plugin from "tailwindcss/plugin";
 import type { Config } from "tailwindcss";
 import daisyui from "daisyui";
 import { colors } from "./styles/colors";
+import { spacing, radius, sizing } from "./styles/spacing";
+import { elevation } from "./styles/elevation";
+import {
+  fontFamilies,
+  fontWeights,
+  lineHeights,
+  letterSpacing,
+} from "./styles/typography";
 
 export const tailwindConfig: Config = {
   content: [
@@ -15,7 +23,9 @@ export const tailwindConfig: Config = {
   theme: {
     extend: {
       spacing: {
-        18: "4.5rem",
+        // Add all spacing values from the design system
+        ...spacing,
+        // Additional Tailwind spacing values
         88: "22rem",
         128: "32rem",
       },
@@ -50,15 +60,90 @@ export const tailwindConfig: Config = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       boxShadow: {
+        // Legacy shadows
         raised: "0px 0px 0px rgba(9, 30, 66, 0.3)",
         overlay: "0px 2px 12px rgba(9, 30, 66, 0.15)",
+
+        // Design system elevation
+        ...elevation,
+      },
+
+      borderRadius: {
+        ...radius,
+      },
+
+      width: {
+        ...sizing.width,
+      },
+
+      height: {
+        ...sizing.height,
       },
       colors: {
         ...colors,
+        // Add DEFAULT aliases for primary colors to maintain compatibility
+        primary: {
+          ...colors.primary,
+          DEFAULT: colors.primary[500],
+        },
+        secondary: {
+          ...colors.secondary,
+          DEFAULT: colors.secondary[500],
+        },
+        red: {
+          ...colors.red,
+          DEFAULT: colors.red[500],
+        },
+        green: {
+          ...colors.green,
+          DEFAULT: colors.green[500],
+        },
+        blue: {
+          ...colors.blue,
+          DEFAULT: colors.blue[500],
+        },
+        // Add button colors for text utilities
+        button: {
+          primary: colors.button.primary,
+          brand: colors.button.brand,
+          strong: colors.button.strong,
+          disabled: colors.button.disabled,
+          success: colors.button.success,
+          error: colors.button.error,
+        },
       },
       fontFamily: {
-        sans: ["var(--font-noto-sans)", "system-ui", "sans-serif"],
-        "sans-kr": ["var(--font-noto-sans-kr)", "system-ui", "sans-serif"],
+        sans: [...fontFamilies.sans],
+        "sans-kr": [...fontFamilies["sans-kr"]],
+        mono: [...fontFamilies.mono],
+      },
+      fontWeight: {
+        thin: "100",
+        extralight: "200",
+        light: "300",
+        normal: "400",
+        medium: "500",
+        semibold: "600",
+        bold: "700",
+        extrabold: "800",
+        black: "900",
+      },
+      lineHeight: {
+        none: "1",
+        tight: "1.2",
+        snug: "1.25",
+        normal: "1.3",
+        relaxed: "1.35",
+        loose: "1.4",
+        extra: "1.5",
+      },
+      letterSpacing: {
+        tighter: "-0.032em",
+        tight: "-0.028em",
+        normal: "0em",
+        wide: "0.025em",
+        wider: "0.05em",
+        widest: "0.1em",
       },
       fontSize: {
         "title-lg-b": [
@@ -277,15 +362,17 @@ export const tailwindConfig: Config = {
   },
   plugins: [
     daisyui,
-    plugin(({ addUtilities, matchUtilities }) => {
+    plugin(({ addUtilities, matchUtilities, theme }) => {
       // Static radius utilities
       addUtilities({
-        ".radius-sm": { "border-radius": "4px" },
-        ".radius-md": { "border-radius": "8px" },
-        ".radius-lg": { "border-radius": "12px" },
-        ".radius-xl": { "border-radius": "20px" },
-        ".radius-2xl": { "border-radius": "28px" },
-        ".radius-full": { "border-radius": "999px" },
+        ".radius-xs": { "border-radius": radius.xs },
+        ".radius-sm": { "border-radius": radius.sm },
+        ".radius-md": { "border-radius": radius.md },
+        ".radius-lg": { "border-radius": radius.lg },
+        ".radius-xl": { "border-radius": radius.xl },
+        ".radius-2xl": { "border-radius": radius["2xl"] },
+        ".radius-3xl": { "border-radius": radius["3xl"] },
+        ".radius-full": { "border-radius": radius.full },
       });
 
       // Dynamic radius utility
@@ -294,16 +381,18 @@ export const tailwindConfig: Config = {
           radius: (value: string) => ({ "border-radius": value }),
         },
         {
-          values: {
-            sm: "4px",
-            md: "8px",
-            lg: "12px",
-            xl: "20px",
-            "2xl": "28px",
-            full: "999px",
-          },
-        },
+          values: radius,
+        }
       );
+
+      // Elevation utilities based on Figma shadow tokens
+      addUtilities({
+        ".shadow-raised": { "box-shadow": elevation["shadow-raised"] },
+        ".shadow-overlay": { "box-shadow": elevation["shadow-overlay"] },
+        ".shadow-highlight": { "box-shadow": elevation["shadow-highlight"] },
+      });
+
+      // Custom spacing utilities can be added here if needed
     }),
   ],
 };
